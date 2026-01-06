@@ -3,6 +3,7 @@ import { View, Text, TouchableOpacity, StatusBar } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { AuthStackParamList } from '@/navigation/AuthNavigator';
+import { logger } from '@/utils/logger';
 
 type Props = NativeStackScreenProps<AuthStackParamList, 'Onboarding'>;
 
@@ -24,8 +25,7 @@ export default function OnboardingScreen({ navigation }: Props) {
     if (step < 2) {
       setStep(step + 1);
     } else {
-      // Al finalizar, vamos a la pantalla principal (Home)
-      console.log('Finalizar Onboarding');
+      logger.log('Finalizar Onboarding');
       navigation.navigate('Home');
     }
   };
@@ -64,7 +64,7 @@ export default function OnboardingScreen({ navigation }: Props) {
       <StatusBar barStyle="dark-content" />
 
       <View className="items-end px-6">
-        <TouchableOpacity onPress={() => console.log('Saltar')}>
+        <TouchableOpacity onPress={() => logger.log('Saltar')}>
           <Text className="font-medium text-gray-400">Saltar</Text>
         </TouchableOpacity>
       </View>

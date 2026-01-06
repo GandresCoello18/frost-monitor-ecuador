@@ -22,10 +22,6 @@ export const CardFrosProtected = () => {
           • Evitar fertilización nitrogenada durante las próximas 48 horas.
         </Text>
       </View>
-
-      {/*<TouchableOpacity className="bg-white mt-6 py-4 rounded-2xl items-center">
-                <Text className="text-frost-600 font-bold">Marcar como Realizado</Text>
-            </TouchableOpacity>*/}
     </View>
   );
 };

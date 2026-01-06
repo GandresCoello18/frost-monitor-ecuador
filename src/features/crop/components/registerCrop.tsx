@@ -1,27 +1,22 @@
-import MapView, { PROVIDER_GOOGLE } from 'react-native-maps';
+import MapView, { PROVIDER_GOOGLE, Region } from 'react-native-maps';
 import { View, Text, TouchableOpacity, TextInput } from 'react-native';
 import { useState } from 'react';
-
-const TIPOS_CULTIVO = [
-  { id: 'papa', label: 'Papa', icon: '🥔' },
-  { id: 'cebolla', label: 'Cebolla', icon: '🧅' },
-  { id: 'maiz', label: 'Maíz', icon: '🌽' },
-  { id: 'brocoli', label: 'Brócoli', icon: '🥦' },
-];
+import { NuevoCultivo, TipoCultivoOption } from '@/types';
+import { TIPOS_CULTIVO } from '@/constants/mocks';
 
 type Props = {
-  onSubmitRegister: (data: any) => void;
+  onSubmitRegister: (data: NuevoCultivo) => void;
 };
 
 export const RegisterCrop = ({ onSubmitRegister }: Props) => {
-  const [nuevoCultivo, setNuevoCultivo] = useState({
+  const [nuevoCultivo, setNuevoCultivo] = useState<NuevoCultivo>({
     nombre: '',
     tipo: '',
     lat: -0.22985,
     lng: -78.52495,
   });
 
-  const onRegionChangeComplete = (region: any) => {
+  const onRegionChangeComplete = (region: Region) => {
     setNuevoCultivo({
       ...nuevoCultivo,
       lat: region.latitude,
@@ -52,14 +47,14 @@ export const RegisterCrop = ({ onSubmitRegister }: Props) => {
         <TextInput
           placeholder="Ej: -19.1000, 250.00"
           className="rounded-xl border border-gray-100 bg-gray-50 p-3"
-          value={nuevoCultivo.nombre}
-          onChangeText={(txt) => setNuevoCultivo({ ...nuevoCultivo, nombre: txt })}
+          value={`${nuevoCultivo.lat}, ${nuevoCultivo.lng}`}
+          editable={false}
         />
       </View>
 
       <Text className="mb-3 font-bold text-frost-900">Tipo de Cultivo</Text>
       <View className="mb-4 flex-row flex-wrap gap-2">
-        {TIPOS_CULTIVO.map((item) => (
+        {TIPOS_CULTIVO.map((item: TipoCultivoOption) => (
           <TouchableOpacity
             key={item.id}
             onPress={() => setNuevoCultivo({ ...nuevoCultivo, tipo: item.id })}

@@ -4,43 +4,19 @@ import { View, FlatList } from 'react-native';
 import { CropCardMap } from '../components/map/CropCardMap';
 import { ContainerMap } from '../components/map';
 import { TabsHome } from '../components/tab';
-import { RegisterCrop } from '../../crop/components/registerCrop';
-import { ItemListCrop } from '../../crop/components/itemCrop';
+import { RegisterCrop } from '../../crop/components/RegisterCrop';
+import { ItemListCrop } from '../../crop/components/ItemCrop';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { AuthStackParamList } from '@/navigation/AuthNavigator';
-
-export interface Cultivo {
-  id: string;
-  nombre: string;
-  direccion: string;
-  tipo: 'papa' | 'cebolla' | 'maiz' | 'brocoli';
-  icon?: string;
-  lat?: number;
-  lng?: number;
-}
-
-const CULTIVOS_MOCK: Cultivo[] = [
-  {
-    id: '1',
-    nombre: 'Lote Norte - Papas',
-    direccion: 'Páramo de Papallacta, sector 4',
-    tipo: 'papa',
-  },
-  {
-    id: '2',
-    nombre: 'Huerto Familiar',
-    direccion: 'Cerca de la Iglesia Central, Machachi',
-    tipo: 'cebolla',
-  },
-  { id: '3', nombre: 'Finca El Rocío', direccion: 'Vía a Guaranda, Km 12', tipo: 'papa' },
-  { id: '4', nombre: 'Sector Bajo - Maíz', direccion: 'Valle de los Chillos', tipo: 'maiz' },
-];
+import { Cultivo, NuevoCultivo } from '@/types';
+import { CULTIVOS_MOCK } from '@/constants/mocks';
+import { logger } from '@/utils/logger';
 
 type Props = NativeStackScreenProps<AuthStackParamList, 'Home'>;
 
 export default function HomeScreen({ navigation }: Props) {
   const [activeTab, setActiveTab] = useState<'lista' | 'registro' | 'mapa'>('lista');
-  const [selectedCropMap, setSelectedCropMap] = useState<any>(null);
+  const [selectedCropMap, setSelectedCropMap] = useState<Cultivo | null>(null);
 
   const renderContent = () => {
     if (activeTab === 'lista') {
@@ -53,14 +29,22 @@ export default function HomeScreen({ navigation }: Props) {
         />
       );
     } else if (activeTab === 'registro') {
-      return <RegisterCrop onSubmitRegister={() => console.log('dasd')} />;
+      return (
+        <RegisterCrop
+          onSubmitRegister={(data: NuevoCultivo) => logger.log('Registrar cultivo:', data)}
+        />
+      );
     }
     return (
       <View className="flex-1 overflow-hidden rounded-[40px] border border-gray-100 bg-gray-100">
         {selectedCropMap ? (
-          <CropCardMap type="Tipo 1" name="Nombre soy" onPress={() => console.log('simon')} />
+          <CropCardMap
+            type={selectedCropMap.tipo}
+            name={selectedCropMap.nombre}
+            onPress={() => setSelectedCropMap(null)}
+          />
         ) : null}
-        <ContainerMap onPressMarker={() => console.log('sii')} />
+        <ContainerMap onPressMarker={(cultivo) => setSelectedCropMap(cultivo)} />
       </View>
     );
   };

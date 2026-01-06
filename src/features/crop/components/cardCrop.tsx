@@ -1,6 +1,6 @@
 import { View, Text } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { Cultivo } from '@/features/home/screens/HomeScreen';
+import { Cultivo } from '@/types';
 
 type Props = {
   crop: Cultivo;

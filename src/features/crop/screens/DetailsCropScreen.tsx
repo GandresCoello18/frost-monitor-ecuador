@@ -2,27 +2,20 @@ import React from 'react';
 import { View, Text, ScrollView, TouchableOpacity } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { MainLayout } from '@/app/layouts/MainLayout';
-import { CardCrop } from '../components/cardCrop';
+import { CardCrop } from '../components/CardCrop';
 import { HeaderFrostAlert } from '@/features/frost/components/HeaderFrostAlert';
 import { CardFrosAlert } from '@/features/frost/components/CardFrosAlert';
-import { CardFrosProtected } from '@/features/frost/components/cardFrosProtected';
+import { CardFrosProtected } from '@/features/frost/components/CardFrosProtected';
+import { NativeStackScreenProps } from '@react-navigation/native-stack';
+import { AuthStackParamList } from '@/navigation/AuthNavigator';
+import { ALERTS_FROS } from '@/constants/mocks';
+import { logger } from '@/utils/logger';
 
-const ALERTS_FROS = [
-  {
-    title: 'Riesgo de Helada Negra',
-    time: 'Hoy • 03:00 AM',
-    temp: '-2°C',
-  },
-  {
-    title: 'Riesgo de Helada Leve',
-    time: 'Hoy • 02:00 AM',
-    temp: '3°C',
-  },
-];
+type Props = NativeStackScreenProps<AuthStackParamList, 'DetailsCrop'>;
 
-export default function DetailsCropScreen({ route, navigation }: any) {
+export default function DetailsCropScreen({ route, navigation }: Props) {
   const { cultivo } = route.params;
-  console.log('cultivo ', cultivo);
+  logger.log('cultivo ', cultivo);
 
   return (
     <MainLayout screenName="Detalle del Cultivo">

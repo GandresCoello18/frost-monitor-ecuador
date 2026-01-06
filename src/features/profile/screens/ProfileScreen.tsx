@@ -3,9 +3,9 @@ import { View, Text, TouchableOpacity, ScrollView } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { MainLayout } from '@/app/layouts/MainLayout';
 import { CardUserProfile } from '../components/CardProfile';
+import { logger } from '@/utils/logger';
 
 export default function ProfileScreen() {
-
   const user = {
     username: 'Geol Eclaire',
     email: 'geol.e@gmail.com',
@@ -22,7 +22,7 @@ export default function ProfileScreen() {
           <CardUserProfile {...user} />
 
           <View className="space-y-4">
-            <View className="rounded-[28px] border border-gray-100 bg-gray-50 p-5 mb-3">
+            <View className="mb-3 rounded-[28px] border border-gray-100 bg-gray-50 p-5">
               <Text className="mb-1 text-[10px] font-bold uppercase tracking-widest text-gray-400">
                 Correo Electrónico
               </Text>
@@ -37,25 +37,25 @@ export default function ProfileScreen() {
             </View>
           </View>
 
-            <View className="mt-10">
-                <TouchableOpacity
-                    className="mt-8 items-center rounded-[28px] border border-gray-100 bg-gray-50 py-5"
-                    onPress={() => console.log('Cerrar sesion')}>
-                    <View className="flex-row items-center">
-                    <Ionicons name="log-out-outline" size={20} color="#cdcdcd" className="mr-2" />
-                    <Text className="ml-2 text-lg font-bold text-gray-500">Cerrar Sesión</Text>
-                    </View>
-                </TouchableOpacity>
+          <View className="mt-10">
+            <TouchableOpacity
+              className="mt-8 items-center rounded-[28px] border border-gray-100 bg-gray-50 py-5"
+              onPress={() => logger.log('Cerrar sesion')}>
+              <View className="flex-row items-center">
+                <Ionicons name="log-out-outline" size={20} color="#cdcdcd" className="mr-2" />
+                <Text className="ml-2 text-lg font-bold text-gray-500">Cerrar Sesión</Text>
+              </View>
+            </TouchableOpacity>
 
-                <TouchableOpacity
-                    className="mb-10 mt-5 items-center rounded-[28px] border border-red-100 bg-red-50 py-5"
-                    onPress={() => console.log('Confirmar eliminación')}>
-                    <View className="flex-row items-center">
-                    <Ionicons name="trash-outline" size={20} color="#ef4444" className="mr-2" />
-                    <Text className="ml-2 text-lg font-bold text-red-500">Eliminar Cuenta</Text>
-                    </View>
-                </TouchableOpacity>
-            </View>
+            <TouchableOpacity
+              className="mb-10 mt-5 items-center rounded-[28px] border border-red-100 bg-red-50 py-5"
+              onPress={() => logger.log('Confirmar eliminación')}>
+              <View className="flex-row items-center">
+                <Ionicons name="trash-outline" size={20} color="#ef4444" className="mr-2" />
+                <Text className="ml-2 text-lg font-bold text-red-500">Eliminar Cuenta</Text>
+              </View>
+            </TouchableOpacity>
+          </View>
         </ScrollView>
       </View>
     </MainLayout>

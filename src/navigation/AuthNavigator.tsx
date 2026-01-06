@@ -14,7 +14,7 @@ export type AuthStackParamList = {
   Login: undefined;
   Onboarding: undefined;
   Home: undefined;
-  DetailsCrop: { cultivo: any };
+  DetailsCrop: { cultivo: import('@/types').Cultivo };
   Profile: undefined;
   NotificationList: undefined;
   Settings: undefined;

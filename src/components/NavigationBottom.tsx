@@ -1,5 +1,7 @@
 import { useNavigation } from '@react-navigation/native';
 import { View, Text, TouchableOpacity } from 'react-native';
+import { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import { AuthStackParamList } from '@/navigation/AuthNavigator';
 
 type Props = {
   icon: string;
@@ -19,7 +21,7 @@ const TabItemNavigationBottom = ({ icon, label, active = false, onPressTab }: Pr
 );
 
 export const NavigationBottom = () => {
-  const navigation = useNavigation<any>();
+  const navigation = useNavigation<NativeStackNavigationProp<AuthStackParamList>>();
   return (
     <View className="h-20 flex-row items-center justify-around border-t border-gray-100 bg-white pb-4">
       <TabItemNavigationBottom

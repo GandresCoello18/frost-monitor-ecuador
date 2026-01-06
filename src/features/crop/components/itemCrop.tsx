@@ -1,10 +1,10 @@
 import { View, Text, TouchableOpacity } from 'react-native';
-import { Cultivo } from '../../home/screens/HomeScreen';
-import { NativeStackNavigationProp, NativeStackScreenProps } from '@react-navigation/native-stack';
+import { Cultivo, TipoCultivo } from '@/types';
+import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { AuthStackParamList } from '@/navigation/AuthNavigator';
 
-const CultivoIcon = ({ tipo }: { tipo: Cultivo['tipo'] }) => {
-  const icons = {
+const CultivoIcon = ({ tipo }: { tipo: TipoCultivo }) => {
+  const icons: Record<TipoCultivo, string> = {
     papa: '🥔',
     cebolla: '🧅',
     maiz: '🌽',

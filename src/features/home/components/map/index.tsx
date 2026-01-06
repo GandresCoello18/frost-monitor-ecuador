@@ -1,13 +1,10 @@
 import MapView, { Marker, PROVIDER_DEFAULT } from 'react-native-maps';
 import { View, Text } from 'react-native';
-
-const CULTIVOS_MAPA = [
-  { id: '1', nombre: 'Lote Norte - Papas', tipo: 'papa', lat: -0.22985, lng: -78.52495 },
-  { id: '2', nombre: 'Huerto Familiar', tipo: 'cebolla', lat: -0.50985, lng: -78.58495 },
-];
+import { Cultivo } from '@/types';
+import { CULTIVOS_MAPA } from '@/constants/mocks';
 
 type Props = {
-  onPressMarker: () => void;
+  onPressMarker: (cultivo: Cultivo) => void;
 };
 
 export const ContainerMap = ({ onPressMarker }: Props) => {
@@ -24,8 +21,11 @@ export const ContainerMap = ({ onPressMarker }: Props) => {
       {CULTIVOS_MAPA.map((cultivo) => (
         <Marker
           key={cultivo.id}
-          coordinate={{ latitude: cultivo.lat, longitude: cultivo.lng }}
-          onPress={onPressMarker}>
+          coordinate={{
+            latitude: cultivo.lat ?? -0.22985,
+            longitude: cultivo.lng ?? -78.52495,
+          }}
+          onPress={() => onPressMarker(cultivo)}>
           <View className="rounded-full border-2 border-white bg-frost-600 p-2 shadow-md">
             <Text className="text-xs text-white">📍</Text>
           </View>

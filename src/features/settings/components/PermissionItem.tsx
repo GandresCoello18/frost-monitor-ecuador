@@ -8,12 +8,17 @@ interface PermissionItemProps {
   onToggle: () => void;
 }
 
-export const PermissionItem = ({ title, description, isEnabled, onToggle }: PermissionItemProps) => {
+export const PermissionItem = ({
+  title,
+  description,
+  isEnabled,
+  onToggle,
+}: PermissionItemProps) => {
   return (
-    <View className="bg-gray-50 p-5 rounded-[28px] border border-gray-100 flex-row items-center justify-between mb-4">
-      <View className="flex-1 mr-4">
-        <Text className="text-frost-900 font-bold text-lg">{title}</Text>
-        <Text className="text-gray-500 text-sm mt-1">{description}</Text>
+    <View className="mb-4 flex-row items-center justify-between rounded-[28px] border border-gray-100 bg-gray-50 p-5">
+      <View className="mr-4 flex-1">
+        <Text className="text-lg font-bold text-frost-900">{title}</Text>
+        <Text className="mt-1 text-sm text-gray-500">{description}</Text>
       </View>
       <Switch
         trackColor={{ false: '#e2e8f0', true: '#0ea5e9' }}
